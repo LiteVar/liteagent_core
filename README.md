@@ -10,6 +10,7 @@ LLM `AI Agent` multi sessions service.
 - Support OpenAPI, OpenRPC, OpenTool, and MCP tools.
 - Support LLM function calling to HTTP, JSON-RPC, MCP, and custom tool drivers.
 - Support OpenAI-compatible and Lite OneAPI LLM providers.
+- Support Anthropic Messages endpoints
 
 ## Usage
 

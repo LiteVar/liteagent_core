@@ -1,4 +1,5 @@
 import '../model.dart';
+import 'adapters/anthropic_messages_chat_client_adapter.dart';
 import 'adapters/dart_openai_chat_client_adapter.dart';
 import 'adapters/lite_oneapi_chat_client_adapter.dart';
 import 'chat_completions_client.dart';
@@ -10,6 +11,10 @@ class LLMClientFactory {
       case LLMProviderType.openai:
         return DartOpenAIChatClientAdapter(llmConfig, requestsTimeout: requestsTimeout);
       case LLMProviderType.liteOneApi:
+        // Anthropic models must use the Messages protocol instead of Chat Completions.
+        if (AnthropicMessagesChatClientAdapter.handles(llmConfig.adapter)) {
+          return AnthropicMessagesChatClientAdapter(llmConfig, requestsTimeout: requestsTimeout);
+        }
         return LiteOneApiChatClientAdapter(llmConfig);
       default:
         throw UnsupportedError('Unsupported llm provider: ${llmConfig.provider}');

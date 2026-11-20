@@ -1,3 +1,9 @@
+## Unreleased
+
+- add an Anthropic Messages client: with `provider: lite_oneapi` and `adapter: anthropic` the agent core now calls `/v1/messages` (and converts requests, responses and SSE streams to the OpenAI model) instead of Chat Completions, which gateways such as AgentOS reject for Claude models with an empty-body HTTP 500 on streaming requests
+- the Anthropic Messages client does not forward `temperature` / `top_p` (the agent config always carries OpenAI-style defaults and current Claude models reject non-default sampling values, which the AgentOS platform reports as an intermittent `502 Upstream request failed`)
+- recognize gateway business errors (`{"code": 400, "msg": ...}` returned with HTTP 200) and Anthropic error payloads as `RequestFailedException`
+
 ## 3.0.2
 
 - upgrade lite_oneapi to 0.3.3, which ignores thinking-off controls for OpenAI-compatible models without a reasoning switch
