@@ -11,6 +11,7 @@
 - 支持通过 HTTP、JSON-RPC、MCP 及自定义驱动执行大模型工具调用
 - 支持 OpenAI 兼容接口和 Lite OneAPI 大模型服务
 - 支持 Anthropic Messages 接口
+- 支持 OpenAI Responses 接口(GPT-6.1 Sol / Terra、GPT-6 Astra 等必须通过它调用工具的模型)
 
 ## 使用
 

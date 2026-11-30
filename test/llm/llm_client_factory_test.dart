@@ -1,6 +1,7 @@
 import 'package:liteagent_core/src/core/llm/client/adapters/anthropic_messages_chat_client_adapter.dart';
 import 'package:liteagent_core/src/core/llm/client/adapters/dart_openai_chat_client_adapter.dart';
 import 'package:liteagent_core/src/core/llm/client/adapters/lite_oneapi_chat_client_adapter.dart';
+import 'package:liteagent_core/src/core/llm/client/adapters/openai_responses_chat_client_adapter.dart';
 import 'package:liteagent_core/src/core/llm/client/llm_client_factory.dart';
 import 'package:liteagent_core/src/core/llm/client/llm_provider_type.dart';
 import 'package:liteagent_core/src/core/llm/model.dart';
@@ -54,6 +55,89 @@ void main() {
       );
 
       expect(LLMClientFactory.create(config), isA<LiteOneApiChatClientAdapter>());
+    });
+
+    test('routes GPT-6.1 Sol on lite_oneapi to the Responses client', () {
+      // Function tools on Chat Completions fail for this model with
+      // "Function tools with reasoning_effort are not supported".
+      for (final adapter in <String?>[null, 'openai']) {
+        final config = LLMConfig(
+          provider: LLMProviderType.liteOneApi,
+          adapter: adapter,
+          model: 'gpt-6.1-sol',
+          baseUrl: 'https://agentos-gray.agent-os.net/agentos-server/v1',
+          apiKey: 'aos_mk_test',
+        );
+
+        expect(
+          LLMClientFactory.create(config),
+          isA<OpenAIResponsesChatClientAdapter>(),
+          reason: 'adapter: $adapter',
+        );
+      }
+    });
+
+    test('routes GPT-6.1 Sol on the openai provider to the Responses client', () {
+      final config = LLMConfig(
+        provider: LLMProviderType.openai,
+        model: 'gpt-6.1-sol',
+        baseUrl: 'https://api.openai.com/v1',
+        apiKey: 'sk-test',
+      );
+
+      expect(LLMClientFactory.create(config), isA<OpenAIResponsesChatClientAdapter>());
+    });
+
+    test('keeps models that can use Chat Completions on their client', () {
+      expect(
+        LLMClientFactory.create(
+          LLMConfig(
+            provider: LLMProviderType.liteOneApi,
+            model: 'gpt-6-luna',
+            baseUrl: 'https://gateway.example.com/v1',
+            apiKey: 'sk-test',
+          ),
+        ),
+        isA<LiteOneApiChatClientAdapter>(),
+      );
+      expect(
+        LLMClientFactory.create(
+          LLMConfig(
+            provider: LLMProviderType.openai,
+            model: 'gpt-4o',
+            baseUrl: 'https://api.openai.com/v1',
+            apiKey: 'sk-test',
+          ),
+        ),
+        isA<DartOpenAIChatClientAdapter>(),
+      );
+    });
+
+    test('does not override an explicit non-openai adapter', () {
+      expect(
+        LLMClientFactory.create(
+          LLMConfig(
+            provider: LLMProviderType.liteOneApi,
+            adapter: 'anthropic',
+            model: 'gpt-6.1-sol',
+            baseUrl: 'https://gateway.example.com',
+            apiKey: 'sk-test',
+          ),
+        ),
+        isA<AnthropicMessagesChatClientAdapter>(),
+      );
+      expect(
+        LLMClientFactory.create(
+          LLMConfig(
+            provider: LLMProviderType.liteOneApi,
+            adapter: 'gemini',
+            model: 'gpt-6.1-sol',
+            baseUrl: 'https://gateway.example.com',
+            apiKey: 'sk-test',
+          ),
+        ),
+        isA<LiteOneApiChatClientAdapter>(),
+      );
     });
   });
 }

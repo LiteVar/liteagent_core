@@ -11,6 +11,7 @@ LLM `AI Agent` multi sessions service.
 - Support LLM function calling to HTTP, JSON-RPC, MCP, and custom tool drivers.
 - Support OpenAI-compatible and Lite OneAPI LLM providers.
 - Support Anthropic Messages endpoints
+- Support OpenAI Responses endpoints for models that need them for function calling (GPT-6.1 Sol / Terra, GPT-6 Astra)
 
 ## Usage
 
