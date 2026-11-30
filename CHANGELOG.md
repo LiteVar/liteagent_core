@@ -1,10 +1,12 @@
-## Unreleased
+## 3.1.0
 
 - add an Anthropic Messages client: with `provider: lite_oneapi` and `adapter: anthropic` the agent core now calls `/v1/messages` (and converts requests, responses and SSE streams to the OpenAI model) instead of Chat Completions, which gateways such as AgentOS reject for Claude models with an empty-body HTTP 500 on streaming requests
 - the Anthropic Messages client does not forward `temperature` / `top_p` (the agent config always carries OpenAI-style defaults and current Claude models reject non-default sampling values, which the AgentOS platform reports as an intermittent `502 Upstream request failed`)
 - recognize gateway business errors (`{"code": 400, "msg": ...}` returned with HTTP 200) and Anthropic error payloads as `RequestFailedException`
 - add an OpenAI Responses client: GPT-6.1 Sol / Terra and GPT-6 Astra (reached with `provider: openai`, or `provider: lite_oneapi` with the default `openai` adapter) now call `/v1/responses` (and convert requests, responses and SSE streams to the OpenAI model) instead of Chat Completions, which rejects function tools for these always-reasoning models with `Function tools with reasoning_effort are not supported ... use /v1/responses`
 - the Responses client does not forward `temperature` / `top_p` (rejected by reasoning models), writes `strict: false` for function tools, replays tool calls without `fc_` ids, and never requests fewer than 25,000 `max_output_tokens` because the cap also covers hidden reasoning tokens (the agent default of 4,096 would end the response as `incomplete` with no visible text)
+
+When upgrading, check that the gateway at `baseUrl` supports the endpoint selected for each affected configuration. A gateway that only exposes Chat Completions will fail for configurations routed to Messages or Responses. See the [LLM endpoint routing guide](README.md#llm-endpoint-routing).
 
 ## 3.0.2
 

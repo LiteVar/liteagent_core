@@ -17,6 +17,17 @@
 
 包名为 `liteagent_core`。使用 OpenAI 兼容接口时，在 `example/.env` 中配置 `baseUrl` 和 `apiKey`，然后运行 `dart run example/agent_example/text_agent_openai_provider_example.dart`。Lite OneAPI 的配置可参考 `text_agent_lite_oneapi_provider_example.dart`。
 
+### LLM 接口路由
+
+从 `3.1.0` 开始，库会根据 `LLMConfigDto` 的 `provider`、`adapter` 和 `model` 自动选择 HTTP 端点。流式和非流式请求都使用这套路由规则。
+
+| 配置 | 端点 |
+| --- | --- |
+| `provider: lite_oneapi`，`adapter: anthropic` | Anthropic Messages（`POST /v1/messages`） |
+| GPT-6.1 起的 GPT-6.x Sol / Terra，或任意 6.x 版本的 GPT-6 Astra，使用 `provider: openai`（默认），或使用 `provider: lite_oneapi` 搭配默认的 `openai` adapter | OpenAI Responses（`POST /v1/responses`） |
+
+升级前请确认 `baseUrl` 指向的网关支持当前配置对应的端点。只提供 Chat Completions 接口的网关无法处理被路由到上述端点的请求。
+
 ### AgentService
 
 `initSession` 创建会话，`startSession` 提交任务并通过监听器返回消息。需要工具时，可通过 `CapabilityDto.openSpecList` 或 `initSession(customToolDriverList: ...)` 提供工具描述与驱动。

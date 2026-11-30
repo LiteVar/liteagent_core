@@ -17,6 +17,17 @@ LLM `AI Agent` multi sessions service.
 
 The package name is `liteagent_core`. For an OpenAI-compatible endpoint, put `baseUrl` and `apiKey` in `example/.env`, then run `dart run example/agent_example/text_agent_openai_provider_example.dart`. See `text_agent_lite_oneapi_provider_example.dart` for Lite OneAPI configuration.
 
+### LLM endpoint routing
+
+Starting in `3.1.0`, the library selects the HTTP endpoint from `LLMConfigDto.provider`, `adapter`, and `model`. Routing applies to both streaming and non-streaming requests.
+
+| Configuration | Endpoint |
+| --- | --- |
+| `provider: lite_oneapi` with `adapter: anthropic` | Anthropic Messages (`POST /v1/messages`) |
+| GPT-6.1 Sol / Terra or a later GPT-6.x Sol / Terra, or GPT-6 Astra (any 6.x version), with `provider: openai` (the default) or `provider: lite_oneapi` with the default `openai` adapter | OpenAI Responses (`POST /v1/responses`) |
+
+Before upgrading, check that the gateway at `baseUrl` supports the endpoint selected for your configuration. A gateway that only exposes Chat Completions will fail for requests routed to either endpoint.
+
 ### AgentService
 
 `initSession` creates a session. `startSession` submits a task and sends messages to the listener. Tool specifications and drivers are optional; add them through `CapabilityDto.openSpecList` or `initSession(customToolDriverList: ...)` when needed.
