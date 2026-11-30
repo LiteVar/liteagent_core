@@ -1,3 +1,7 @@
+## 3.1.1
+
+- upgrade `lite_oneapi` to `^0.4.0`
+
 ## 3.1.0
 
 - add an Anthropic Messages client: with `provider: lite_oneapi` and `adapter: anthropic` the agent core now calls `/v1/messages` (and converts requests, responses and SSE streams to the OpenAI model) instead of Chat Completions, which gateways such as AgentOS reject for Claude models with an empty-body HTTP 500 on streaming requests
