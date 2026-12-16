@@ -14,8 +14,8 @@ dependencies:
   front_matter_ml: ^1.2.0
 
   # OpenAI style api support
-  dart_openai_sdk: ^6.2.0
-  lite_oneapi: ^0.4.0
+  dart_openai_sdk: ^7.1.0
+  lite_oneapi: ^0.6.0
 
   # OpenSpec support
   opentool_dart: ^3.0.0
