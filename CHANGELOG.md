@@ -1,3 +1,7 @@
+## 3.1.2
+
+- upgrade `dart_openai_sdk` to `^7.1.0` and `lite_oneapi` to `^0.6.0`
+
 ## 3.1.1
 
 - upgrade `lite_oneapi` to `^0.4.0`
